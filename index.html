@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CinemaFlow | Movie Ticket Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">CF</div>
+      <div>
+        <p class="brand-label">CinemaFlow</p>
+        <p class="brand-tag">Seamless movie booking</p>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#movies">Movies</a>
+      <a href="#showtimes">Showtimes</a>
+      <a href="#booking">Booking</a>
+    </nav>
+    <button id="signInBtn" class="btn btn-primary">Sign In</button>
+    <div id="userGreeting" class="user-greeting hidden">
+      <div>
+        <p class="eyebrow">Welcome back</p>
+        <p class="greeting-text">Hi, <span id="headerEmail"></span>!</p>
+      </div>
+      <button id="signOutBtn" class="btn btn-secondary">Sign Out</button>
+    </div>
+  </header>
+
+  <section id="personalizedPage" class="personalized-page hidden">
+    <div class="personalized-card">
+      <p class="eyebrow">Your dashboard</p>
+      <h2>Hi, <span id="userEmail">guest</span>!</h2>
+      <p>Welcome to your personalized CinemaFlow page. Here are your latest recommendations and quick actions.</p>
+      <div class="profile-summary">
+        <div>
+          <p class="summary-label">Signed in as</p>
+          <strong id="profileEmail">you@example.com</strong>
+        </div>
+        <div>
+          <p class="summary-label">Membership</p>
+          <strong>Silver Pass</strong>
+        </div>
+      </div>
+      <div class="ticket-summary">
+        <p class="summary-label">Selected ticket</p>
+        <div class="ticket-details-grid">
+          <div>
+            <span>Movie</span>
+            <strong id="dashboardMovie">Orbit Protocol</strong>
+          </div>
+          <div>
+            <span>Theater</span>
+            <strong id="dashboardTheater">CineSphere</strong>
+          </div>
+          <div>
+            <span>Date</span>
+            <strong id="dashboardDate">Sat, Apr 12</strong>
+          </div>
+          <div>
+            <span>Time</span>
+            <strong id="dashboardTime">5:15 PM</strong>
+          </div>
+          <div>
+            <span>Seats</span>
+            <strong id="dashboardSeats">None</strong>
+          </div>
+          <div>
+            <span>Total</span>
+            <strong id="dashboardTotal">$0.00</strong>
+          </div>
+        </div>
+        <button id="dashboardConfirmBtn" class="btn btn-primary" style="margin-top: 1.5rem;">Confirm Booking</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Now Showing</span>
+        <h1>Book tickets for the latest blockbusters in seconds.</h1>
+        <p>Discover theaters, compare showtimes, reserve premium seats, and complete your booking instantly with CinemaFlow.</p>
+        <div class="hero-actions">
+          <a href="#movies" class="btn btn-primary">Browse Movies</a>
+          <a href="#booking" class="btn btn-secondary">Start Booking</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="seat-preview">
+          <div class="seat-row">
+            <span>Screen</span>
+          </div>
+          <div class="seat-grid">
+            <div class="seat selected">A1</div>
+            <div class="seat available">A2</div>
+            <div class="seat available">A3</div>
+            <div class="seat available">A4</div>
+            <div class="seat taken">A5</div>
+          </div>
+        </div>
+        <div class="ticket-highlights">
+          <p class="ticket-label">Premium experience</p>
+          <div class="ticket-value">4.8/5</div>
+          <p>Fast checkout, seat selection, and best theater guidance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="movies" class="movies-section">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Featured premieres</p>
+          <h2>Top movies running this week</h2>
+        </div>
+        <a href="#" class="text-link">View all</a>
+      </div>
+
+      <div class="movie-grid">
+        <article class="movie-card">
+          <div class="movie-poster poster-1"></div>
+          <div class="movie-info">
+            <span class="movie-tag">Action</span>
+            <h3>Nightfall Express</h3>
+            <p>High-speed thriller with edge-of-your-seat stunts and a memorable ensemble cast.</p>
+            <div class="movie-meta">
+              <span>2h 10m</span>
+              <span>PG-13</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="movie-poster poster-2"></div>
+          <div class="movie-info">
+            <span class="movie-tag">Drama</span>
+            <h3>Moonlit Promises</h3>
+            <p>A heartfelt story of courage, connection, and the sacrifices we make for love.</p>
+            <div class="movie-meta">
+              <span>1h 55m</span>
+              <span>PG</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="movie-poster poster-3"></div>
+          <div class="movie-info">
+            <span class="movie-tag">Sci-Fi</span>
+            <h3>Orbit Protocol</h3>
+            <p>Futuristic space adventure that blends emotional stakes with stunning visuals.</p>
+            <div class="movie-meta">
+              <span>2h 20m</span>
+              <span>PG-13</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="showtimes" class="showtimes-section">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Plan your evening</p>
+          <h2>Fast showtime selection</h2>
+        </div>
+      </div>
+
+      <div class="showtime-layout">
+        <aside class="showtime-panel">
+          <div class="panel-block theater-block">
+            <p class="panel-label">Theater</p>
+            <button class="pill active">CineSphere</button>
+            <button class="pill">Metroplex</button>
+            <button class="pill">Skyline</button>
+          </div>
+          <div class="panel-block date-block">
+            <p class="panel-label">Date</p>
+            <div class="pill-group">
+              <button class="pill active">Fri, Apr 11</button>
+              <button class="pill">Sat, Apr 12</button>
+              <button class="pill">Sun, Apr 13</button>
+            </div>
+          </div>
+          <div class="panel-block">
+            <p class="panel-label">Available times</p>
+            <ul class="time-list">
+              <li>11:30 AM</li>
+              <li class="active">2:00 PM</li>
+              <li>5:15 PM</li>
+              <li>8:40 PM</li>
+            </ul>
+          </div>
+        </aside>
+
+        <div class="showtime-card">
+          <div class="showtime-card-header">
+            <div>
+              <p class="eyebrow">Selected film</p>
+              <h3>Orbit Protocol</h3>
+            </div>
+            <span class="rating">4.9 ★</span>
+          </div>
+          <div class="seats-map">
+            <div class="screen">SCREEN</div>
+            <div class="seat-grid-large">
+              <div class="seat small available" data-seat="A1">A1</div>
+              <div class="seat small available" data-seat="A2">A2</div>
+              <div class="seat small available" data-seat="A3">A3</div>
+              <div class="seat small taken" data-seat="A4">A4</div>
+              <div class="seat small available" data-seat="A5">A5</div>
+              <div class="seat small available" data-seat="A6">A6</div>
+              <div class="seat small taken" data-seat="A7">A7</div>
+            </div>
+          </div>
+          <div class="showtime-details">
+            <div>
+              <p>Showtime</p>
+              <strong>5:15 PM</strong>
+            </div>
+            <div>
+              <p>Auditorium</p>
+              <strong>Hall 3</strong>
+            </div>
+            <div>
+              <p>Seats</p>
+              <strong id="selectedSeatsCount">0 Selected</strong>
+            </div>
+          </div>
+          <div class="cta-row">
+            <button id="reserveSeatsBtn" class="btn btn-primary">Reserve seats</button>
+            <button id="viewDetailsBtn" class="btn btn-tertiary">View details</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Checkout preview</p>
+          <h2>Your booking at a glance</h2>
+        </div>
+      </div>
+
+      <div class="booking-grid">
+        <div class="summary-card">
+          <div class="summary-title">
+            <p>Booking summary</p>
+            <span class="badge">Fast checkout</span>
+          </div>
+          <div class="summary-item">
+            <span>Movie</span>
+            <strong id="summaryMovie">Orbit Protocol</strong>
+          </div>
+          <div class="summary-item">
+            <span>Theater</span>
+            <strong id="summaryTheater">CineSphere</strong>
+          </div>
+          <div class="summary-item">
+            <span>Date</span>
+            <strong id="summaryDate">Sat, Apr 12</strong>
+          </div>
+          <div class="summary-item">
+            <span>Time</span>
+            <strong id="summaryTime">5:15 PM</strong>
+          </div>
+          <div class="summary-item">
+            <span>Seats</span>
+            <strong id="summarySeats">None</strong>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-total">
+            <span>Total</span>
+            <strong id="summaryTotal">$0.00</strong>
+          </div>
+          <button id="bookingConfirmBtn" class="btn btn-primary booking-btn">Confirm booking</button>
+        </div>
+
+        <div class="highlights-card">
+          <p class="eyebrow">Why CinemaFlow</p>
+          <h3>Smart booking made simple</h3>
+          <ul class="feature-list">
+            <li><strong>Instant seat selection</strong> — reserve premium spots with a single tap.</li>
+            <li><strong>Real-time availability</strong> — always see the best showtime options.</li>
+            <li><strong>Secure checkout</strong> — fast payment flow and mobile-ready design.</li>
+          </ul>
+          <div class="feature-stats">
+            <div>
+              <span>4.9</span>
+              <p>User satisfaction</p>
+            </div>
+            <div>
+              <span>95%</span>
+              <p>Booking speed</p>
+            </div>
+            <div>
+              <span>300+</span>
+              <p>Theaters covered</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 CinemaFlow. Built for easy movie ticket booking.</p>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="signinModal" role="dialog" aria-modal="true" aria-labelledby="signinTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal" aria-label="Close sign in dialog">×</button>
+      <div class="modal-header">
+        <p class="eyebrow">Secure access</p>
+        <h2 id="signinTitle">Sign in to CinemaFlow</h2>
+        <p class="modal-description">Enter your details to save bookings, sync tickets, and access theater offers.</p>
+      </div>
+      <form id="signinForm" class="signin-form">
+        <label>
+          Email address
+          <input type="email" name="email" placeholder="you@example.com" required />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" placeholder="Enter password" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+      <p class="modal-note">This is a frontend demo; your credentials are not sent anywhere.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
